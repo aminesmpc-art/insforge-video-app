@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 245, 245, 245;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 10, 10, 10;
+    --background-end-rgb: 20, 20, 20;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+}
+
+/* Upload area styles */
+.upload-zone {
+  @apply border-2 border-dashed border-gray-300 rounded-xl p-12 text-center transition-colors;
+}
+
+.upload-zone:hover {
+  @apply border-primary-500 bg-primary-50;
+}
+
+.upload-zone.dragging {
+  @apply border-primary-500 bg-primary-100;
+}
